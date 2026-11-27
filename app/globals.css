@@ -168,3 +168,33 @@ figcaption { margin-top: 1rem; color: var(--muted); font-family: var(--display);
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* Animations : compositor seulement (transform, opacity, scale), CSS pur, zéro JS */
+.btn:active { transform: scale(.97); }
+.nav a:not(.nav-cta) { position: relative; text-decoration: none; }
+.nav a:not(.nav-cta)::after { content: ""; position: absolute; left: 0; right: 0; bottom: .25rem; height: 2px; background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform .2s ease-out; }
+.nav a:not(.nav-cta):hover { text-decoration: none; }
+.nav a:not(.nav-cta):hover::after, .nav a:not(.nav-cta):focus-visible::after { transform: scaleX(1); }
+.dest-photo img { transition: scale .5s cubic-bezier(.165,.84,.44,1); }
+.dest-link:hover .dest-photo img { transform: none; scale: 1.04; }
+.circuit-buy .btn { transition: background-color .18s, color .18s, border-color .18s, transform .12s ease-out; }
+
+@keyframes hero-in { from { scale: 1.12; } to { scale: 1; } }
+@keyframes hero-parallax { to { transform: translateY(9%); } }
+@keyframes img-settle { from { transform: scale(1.14); } to { transform: scale(1); } }
+@keyframes bar-draw { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes quote-in { from { opacity: 0; transform: translateX(-14px); } to { opacity: 1; transform: none; } }
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-img { animation: hero-in 1.8s cubic-bezier(.165,.84,.44,1) both; will-change: scale; }
+  .hero p { animation: rise .9s .18s cubic-bezier(.2,.7,.2,1) both; }
+  .hero-actions { animation: rise .9s .32s cubic-bezier(.2,.7,.2,1) both; }
+  @view-transition { navigation: auto; }
+  @supports (animation-timeline: view()) {
+    .hero-img { animation: hero-in 1.8s cubic-bezier(.165,.84,.44,1) both, hero-parallax linear both; animation-timeline: auto, scroll(root); animation-range: normal, 0 100svh; }
+    .dest-photo img, .about-photo img, .detail-photo img { animation: img-settle linear both; animation-timeline: view(); animation-range: entry 0% cover 45%; }
+    .steps li { border-top: 0; position: relative; }
+    .steps li::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 2px; background: var(--safran); transform-origin: left; animation: bar-draw linear both; animation-timeline: view(); animation-range: entry 20% entry 90%; }
+    .quote-lead blockquote { animation: quote-in linear both; animation-timeline: view(); animation-range: entry 10% entry 70%; }
+  }
+}
