@@ -1,6 +1,10 @@
 import Image from "next/image";
 import Link from "next/link";
 import Header from "./components/Header";
+import HeroScene from "./components/HeroScene";
+import Magnetic from "./components/Magnetic";
+import Tilt from "./components/Tilt";
+import RouteLine from "./components/RouteLine";
 import Footer from "./components/Footer";
 import { pageMeta } from "./lib/seo";
 import { destinations, packages, testimonials, steps } from "./data";
@@ -20,6 +24,7 @@ export default function Home() {
         <section className="hero">
           <Image src="/img/hero.jpg" alt="Marrakech au coucher du soleil, vue sur les toits de la médina" fill priority sizes="100vw" className="hero-img" />
           <div className="hero-shade" aria-hidden="true" />
+          <HeroScene />
           <div className="wrap hero-copy">
             <h1>Du souk au Sahara, sans détour.</h1>
             <p>
@@ -27,8 +32,8 @@ export default function Home() {
               régions qu'ils vous montrent.
             </p>
             <div className="hero-actions">
-              <Link href="/circuits" className="btn btn-saffron">Voir les circuits</Link>
-              <Link href="/contact" className="btn btn-line">Demander un devis</Link>
+              <Magnetic><Link href="/circuits" className="btn btn-saffron">Voir les circuits</Link></Magnetic>
+              <Magnetic><Link href="/contact" className="btn btn-line">Demander un devis</Link></Magnetic>
             </div>
           </div>
         </section>
@@ -42,9 +47,9 @@ export default function Home() {
             {destinations.map((d, i) => (
               <article className={`dest dest-${i + 1}`} key={d.slug}>
                 <Link href={`/destinations/${d.slug}`} className="dest-link">
-                  <div className="dest-photo">
+                  <Tilt className="dest-photo">
                     <Image src={d.image} alt={`${d.name} : ${d.region}`} fill sizes="(max-width: 800px) 100vw, 58vw" />
-                  </div>
+                  </Tilt>
                   <div className="dest-text">
                     <h3>{d.name}</h3>
                     <p>{d.region}. {d.duration}, dès {d.price}.</p>
@@ -77,6 +82,20 @@ export default function Home() {
               </li>
             ))}
           </ul>
+        </section>
+
+        <section className="section wrap route" aria-labelledby="route-h">
+          <div className="route-copy">
+            <h2 id="route-h">De Marrakech à Merzouga en quatre étapes</h2>
+            <p>Notre circuit le plus demandé suit cette route : environ 560&nbsp;km répartis sur trois jours, avec des arrêts choisis plutôt que subis.</p>
+            <ol className="route-steps">
+              <li><strong>Marrakech</strong> Départ matinal par le col du Tizi n'Tichka.</li>
+              <li><strong>Aït Ben Haddou</strong> Ksar classé à l'UNESCO, déjeuner chez l'habitant.</li>
+              <li><strong>Gorges du Dadès</strong> Nuit en kasbah au bord de la vallée.</li>
+              <li><strong>Merzouga</strong> Dromadaire au coucher du soleil, nuit au campement.</li>
+            </ol>
+          </div>
+          <RouteLine />
         </section>
 
         <section className="process">

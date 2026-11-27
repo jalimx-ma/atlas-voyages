@@ -1,5 +1,6 @@
 import { Bricolage_Grotesque, Source_Serif_4 } from "next/font/google";
 import "./globals.css";
+import MotionProvider from "./components/MotionProvider";
 import JsonLd from "./components/JsonLd";
 import { SITE_URL, INDEXABLE, abs, organization } from "./lib/seo";
 
@@ -33,7 +34,7 @@ export default function RootLayout({ children }) {
     <html lang="fr" className={`${display.variable} ${body.variable}`}>
       <body>
         <a className="skip" href="#contenu">Aller au contenu</a>
-        {children}
+        <MotionProvider>{children}</MotionProvider>
         <JsonLd data={{ "@graph": [organization, { "@type": "WebSite", "@id": abs("/#site"), url: abs("/"), name: "Atlas Voyages", inLanguage: "fr", publisher: { "@id": abs("/#agence") } }] }} />
       </body>
     </html>
