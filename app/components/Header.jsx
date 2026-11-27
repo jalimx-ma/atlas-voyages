@@ -9,9 +9,10 @@ export default function Header() {
         </Link>
         <nav className="nav" aria-label="Navigation principale">
           <Link href="/destinations">Destinations</Link>
-          <Link href="/#circuits">Circuits</Link>
-          <Link href="/#agence">Agence</Link>
-          <Link href="/#contact" className="nav-cta">Demander un devis</Link>
+          <Link href="/circuits">Circuits</Link>
+          <Link href="/agence">Agence</Link>
+          <Link href="/faq">FAQ</Link>
+          <Link href="/contact" className="nav-cta">Demander un devis</Link>
         </nav>
       </div>
     </header>

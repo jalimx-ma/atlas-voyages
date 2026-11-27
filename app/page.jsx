@@ -2,8 +2,14 @@ import Image from "next/image";
 import Link from "next/link";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
-import ContactForm from "./components/ContactForm";
-import { site, destinations, packages, testimonials, steps } from "./data";
+import { pageMeta } from "./lib/seo";
+import { destinations, packages, testimonials, steps } from "./data";
+
+export const metadata = pageMeta({
+  title: "Atlas Voyages, agence de voyage à Marrakech",
+  description: "Circuits sur mesure au départ de Marrakech : médinas, Haut Atlas, désert de Merzouga. Site de démonstration.",
+  path: "/",
+});
 
 export default function Home() {
   const [lead, ...others] = testimonials;
@@ -21,21 +27,21 @@ export default function Home() {
               régions qu'ils vous montrent.
             </p>
             <div className="hero-actions">
-              <Link href="/#circuits" className="btn btn-saffron">Voir les circuits</Link>
-              <Link href="/#contact" className="btn btn-line">Demander un devis</Link>
+              <Link href="/circuits" className="btn btn-saffron">Voir les circuits</Link>
+              <Link href="/contact" className="btn btn-line">Demander un devis</Link>
             </div>
           </div>
         </section>
 
         <section className="section wrap" id="destinations">
           <div className="section-head">
-            <h2>Six endroits que nous connaissons par cœur</h2>
+            <h2><Link href="/destinations">Six endroits que nous connaissons par cœur</Link></h2>
             <p>Du bleu de Chefchaouen aux dunes de Merzouga, chaque étape est testée par notre équipe.</p>
           </div>
           <div className="dest-grid">
             {destinations.map((d, i) => (
               <article className={`dest dest-${i + 1}`} key={d.slug}>
-                <Link href={`/destinations#${d.slug}`} className="dest-link">
+                <Link href={`/destinations/${d.slug}`} className="dest-link">
                   <div className="dest-photo">
                     <Image src={d.image} alt={`${d.name} : ${d.region}`} fill sizes="(max-width: 800px) 100vw, 58vw" />
                   </div>
@@ -58,7 +64,7 @@ export default function Home() {
             {packages.map((p) => (
               <li className={`circuit${p.featured ? " is-top" : ""}`} key={p.name}>
                 <div className="circuit-main">
-                  <h3>{p.name}</h3>
+                  <h3><Link href={`/circuits/${p.slug}`}>{p.name}</Link></h3>
                   <p className="circuit-days">{p.days}{p.featured && <span className="tag">Le plus demandé</span>}</p>
                 </div>
                 <ul className="circuit-inc">
@@ -66,7 +72,7 @@ export default function Home() {
                 </ul>
                 <div className="circuit-buy">
                   <p className="price"><strong>{p.price}</strong> <span>{p.unit}</span></p>
-                  <Link href="/#contact" className="btn btn-blue" aria-label={`Réserver : ${p.name}`}>Réserver</Link>
+                  <Link href={`/circuits/${p.slug}`} className="btn btn-blue" aria-label={`Voir le circuit : ${p.name}`}>Voir le circuit</Link>
                 </div>
               </li>
             ))}
@@ -100,6 +106,7 @@ export default function Home() {
               des coopératives et des campements berbères.
             </p>
             <p>Le chef d'agence répond encore à chaque message.</p>
+            <p><Link href="/agence" className="btn btn-blue">Découvrir l'agence</Link></p>
             <ul className="plain">
               <li>Guides officiels, francophones et anglophones</li>
               <li>Assistance sur place, 7&nbsp;jours sur 7</li>
@@ -124,19 +131,13 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="contact" id="contact">
-          <div className="wrap contact-inner">
-            <div className="contact-info">
+        <section className="cta-band">
+          <div className="wrap">
+            <div>
               <h2>Parlez-nous de votre voyage</h2>
-              <p>Nous répondons sous 24 heures ouvrées, en français, en anglais ou en arabe.</p>
-              <dl>
-                <dt>Adresse</dt><dd>{site.address}</dd>
-                <dt>Téléphone</dt><dd><a href={`tel:${site.phone.replace(/\s/g, "")}`}>{site.phone}</a></dd>
-                <dt>E-mail</dt><dd><a href={`mailto:${site.email}`}>{site.email}</a></dd>
-                <dt>Horaires</dt><dd>{site.hours}</dd>
-              </dl>
+              <p>Réponse sous 24 heures ouvrées, en français, en anglais ou en arabe.</p>
             </div>
-            <ContactForm circuits={packages.map((p) => p.name)} />
+            <Link href="/contact" className="btn btn-saffron">Demander un devis</Link>
           </div>
         </section>
       </main>

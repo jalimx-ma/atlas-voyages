@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { site, destinations } from "../data";
+import { site, destinations, packages } from "../data";
 
 export default function Footer() {
   return (
@@ -15,12 +15,22 @@ export default function Footer() {
           <h2>Destinations</h2>
           <ul>
             {destinations.map((d) => (
-              <li key={d.slug}><Link href={`/destinations#${d.slug}`}>{d.name}</Link></li>
+              <li key={d.slug}><Link href={`/destinations/${d.slug}`}>{d.name}</Link></li>
             ))}
           </ul>
         </div>
         <div>
-          <h2>Contact</h2>
+          <h2>Circuits</h2>
+          <ul>
+            {packages.map((p) => (
+              <li key={p.slug}><Link href={`/circuits/${p.slug}`}>{p.name}</Link></li>
+            ))}
+            <li><Link href="/agence">L'agence</Link></li>
+            <li><Link href="/faq">Questions fréquentes</Link></li>
+          </ul>
+        </div>
+        <div>
+          <h2><Link href="/contact">Contact</Link></h2>
           <ul>
             <li><a href={`tel:${site.phone.replace(/\s/g, "")}`}>{site.phone}</a></li>
             <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
