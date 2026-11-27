@@ -37,7 +37,7 @@ export default function Home() {
               <article className={`dest dest-${i + 1}`} key={d.slug}>
                 <Link href={`/destinations#${d.slug}`} className="dest-link">
                   <div className="dest-photo">
-                    <Image src={d.image} alt={`${d.name}, ${d.region.toLowerCase()}`} fill sizes="(max-width: 800px) 100vw, 58vw" />
+                    <Image src={d.image} alt={`${d.name} : ${d.region}`} fill sizes="(max-width: 800px) 100vw, 58vw" />
                   </div>
                   <div className="dest-text">
                     <h3>{d.name}</h3>

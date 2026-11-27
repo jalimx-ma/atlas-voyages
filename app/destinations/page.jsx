@@ -22,7 +22,7 @@ export default function DestinationsPage() {
           {destinations.map((d, i) => (
             <article className={`detail${i % 2 ? " flip" : ""}`} id={d.slug} key={d.slug}>
               <div className="detail-photo">
-                <Image src={d.image} alt={`${d.name}, ${d.region.toLowerCase()}`} fill sizes="(max-width: 800px) 100vw, 50vw" />
+                <Image src={d.image} alt={`${d.name} : ${d.region}`} fill sizes="(max-width: 800px) 100vw, 50vw" />
               </div>
               <div className="detail-text">
                 <h2>{d.name}</h2>
