@@ -1,60 +1,43 @@
+import Image from "next/image";
+import Link from "next/link";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
 import { destinations } from "../data";
 
 export const metadata = {
-  title: "Destinations — Atlas Voyages",
-  description:
-    "Toutes nos destinations au Maroc : Marrakech, Merzouga, Chefchaouen, Essaouira, Fès et le Haut Atlas.",
+  title: "Destinations | Atlas Voyages",
+  description: "Marrakech, Merzouga, Chefchaouen, Essaouira, Fès et le Haut Atlas : nos destinations au Maroc.",
 };
 
 export default function DestinationsPage() {
   return (
     <>
       <Header />
-      <section className="page-hero">
-        <div className="container">
-          <span className="eyebrow" style={{ color: "var(--gold)" }}>
-            Le Maroc en profondeur
-          </span>
+      <main id="contenu">
+        <section className="wrap page-head">
           <h1>Nos destinations</h1>
-          <p>
-            Chaque itinéraire est construit à la main par notre équipe de
-            Marrakech. Voici les lieux que nous connaissons mieux que personne.
-          </p>
-        </div>
-      </section>
-
-      <section className="section">
-        <div className="container detail-list">
-          {destinations.map((d) => (
-            <article className="detail-item" key={d.slug}>
-              <img src={d.image} alt={d.name} loading="lazy" />
-              <div>
-                <span className="eyebrow">{d.region}</span>
-                <h2 className="section-title" style={{ marginBottom: "0.6rem" }}>
-                  {d.name}
-                </h2>
-                <p style={{ color: "var(--ink-soft)" }}>{d.description}</p>
-                <div className="detail-tags">
-                  {d.highlights.map((h) => (
-                    <span className="detail-tag" key={h}>
-                      {h}
-                    </span>
-                  ))}
-                </div>
-                <p style={{ marginBottom: "1.4rem" }}>
-                  {d.duration} · dès <strong style={{ color: "var(--ocean)" }}>{d.price}</strong> par personne
-                </p>
-                <a href="/#contact" className="btn btn-primary">
-                  Demander ce voyage
-                </a>
+          <p>Chaque itinéraire est construit à la main depuis Marrakech.</p>
+        </section>
+        <div className="wrap detail-list">
+          {destinations.map((d, i) => (
+            <article className={`detail${i % 2 ? " flip" : ""}`} id={d.slug} key={d.slug}>
+              <div className="detail-photo">
+                <Image src={d.image} alt={`${d.name}, ${d.region.toLowerCase()}`} fill sizes="(max-width: 800px) 100vw, 50vw" />
+              </div>
+              <div className="detail-text">
+                <h2>{d.name}</h2>
+                <p className="detail-region">{d.region}</p>
+                <p>{d.description}</p>
+                <ul className="plain">
+                  {d.highlights.map((h) => <li key={h}>{h}</li>)}
+                </ul>
+                <p className="detail-price">{d.duration}, dès <strong>{d.price}</strong> par personne</p>
+                <Link href="/#contact" className="btn btn-blue">Demander ce voyage</Link>
               </div>
             </article>
           ))}
         </div>
-      </section>
-
+      </main>
       <Footer />
     </>
   );

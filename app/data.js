@@ -3,8 +3,8 @@ export const site = {
   tagline: "Le Maroc, autrement.",
   phone: "+212 5 24 43 20 10",
   email: "bonjour@atlasvoyages.ma",
-  address: "12, Avenue Mohammed V, Guéliz — Marrakech",
-  hours: "Lun – Sam, 9h à 19h",
+  address: "12, avenue Mohammed V, Guéliz, Marrakech",
+  hours: "Lundi au samedi, 9h à 19h",
 };
 
 export const stats = [
@@ -21,7 +21,7 @@ export const destinations = [
     region: "La ville ocre",
     image: "/img/hero.jpg",
     duration: "2 à 4 jours",
-    price: "1 900 MAD",
+    price: "1 900 MAD",
     description:
       "Perdez-vous dans la médina millénaire, respirez les épices de la place Jemaa el-Fna et réveillez-vous dans un riad au calme absolu.",
     highlights: ["Médina et souks", "Jardin Majorelle", "Palais Bahia", "Place Jemaa el-Fna"],
@@ -32,7 +32,7 @@ export const destinations = [
     region: "Le désert du Sahara",
     image: "/img/desert.jpg",
     duration: "3 jours",
-    price: "3 500 MAD",
+    price: "3 500 MAD",
     description:
       "Une nuit sous tente berbère au sommet des dunes de l'Erg Chebbi, entre coucher de soleil à dos de dromadaire et ciel étoilé.",
     highlights: ["Nuit en bivouac de luxe", "Dromadaires au couchant", "Sandboard", "Musique gnaouie"],
@@ -43,7 +43,7 @@ export const destinations = [
     region: "La perle bleue",
     image: "/img/chefchaouen.jpg",
     duration: "2 jours",
-    price: "2 200 MAD",
+    price: "2 200 MAD",
     description:
       "Flânez dans les ruelles bleues de la ville la plus photogénique du Rif, entre ateliers de tissage et cafés de montagne.",
     highlights: ["Médina bleue", "Cascade d'Akchour", "Place Outa el-Hammam", "Mosquée espagnole"],
@@ -54,7 +54,7 @@ export const destinations = [
     region: "La cité des alizés",
     image: "/img/essaouira.jpg",
     duration: "2 à 3 jours",
-    price: "2 400 MAD",
+    price: "2 400 MAD",
     description:
       "Remparts face à l'Atlantique, port de pêche bleu et vents parfaits pour le surf : l'escapade balnéaire préférée des Marocains.",
     highlights: ["Remparts et Sqala", "Port de pêche", "Surf et kitesurf", "Arganeries"],
@@ -65,7 +65,7 @@ export const destinations = [
     region: "La capitale spirituelle",
     image: "/img/fes.jpg",
     duration: "2 à 3 jours",
-    price: "2 100 MAD",
+    price: "2 100 MAD",
     description:
       "La plus ancienne médina du monde, ses tanneurs, ses médersas et ses artisans : un voyage dans le temps au cœur du Maroc.",
     highlights: ["Tanneries de Chouara", "Médersa Bou Inania", "Quartier des potiers", "Volubilis"],
@@ -76,7 +76,7 @@ export const destinations = [
     region: "Les sommets berbères",
     image: "/img/atlas.jpg",
     duration: "1 à 3 jours",
-    price: "1 600 MAD",
+    price: "1 600 MAD",
     description:
       "Villages de pisé accrochés aux montagnes, vallées verdoyantes et ascension du Toubkal, le toit de l'Afrique du Nord.",
     highlights: ["Vallée de l'Ourika", "Village d'Imlil", "Mont Toubkal", "Déjeuner chez l'habitant"],
@@ -87,7 +87,7 @@ export const packages = [
   {
     name: "Échappée Impériale",
     days: "4 jours / 3 nuits",
-    price: "4 900",
+    price: "4 900",
     unit: "MAD / personne",
     featured: false,
     features: [
@@ -100,7 +100,7 @@ export const packages = [
   {
     name: "Nuit sous les étoiles",
     days: "3 jours / 2 nuits",
-    price: "3 500",
+    price: "3 500",
     unit: "MAD / personne",
     featured: true,
     features: [
@@ -114,7 +114,7 @@ export const packages = [
   {
     name: "Grand Tour du Maroc",
     days: "10 jours / 9 nuits",
-    price: "12 900",
+    price: "12 900",
     unit: "MAD / personne",
     featured: false,
     features: [
